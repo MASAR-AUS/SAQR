@@ -2,7 +2,7 @@
 
 # SAQR
 
-**Edge-AI wearable for visual inspection of aircraft structures**
+**Edge-AI Wearable for Detailed Visual Inspection of Aircraft Structures**
 
 [![Python 3.13][py-badge]][py] [![PyTorch 2.14][torch-badge]][torch] [![onnxruntime][ort-badge]][deploy] [![TensorRT][trt-badge]][deploy] [![Raspberry Pi 5][pi-badge]][deploy]
 
