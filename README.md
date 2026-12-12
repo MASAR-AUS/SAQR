@@ -47,7 +47,6 @@ from public datasets.
 - [The helmet](#the-helmet)
 - [Repository map](#repository-map)
 - [Research log](#research-log)
-- [API keys](#api-keys)
 - [Licence and data](#licence-and-data)
 - [Team](#team)
 
@@ -171,10 +170,9 @@ it.
 | `d1_gc7_no_defect_crops.zip` | 42 MB | team Google Drive | d1_gc7's 4,858 no-defect crops: `data/work/crops/no_defect/` (to test or retrain gc7, not to run it) |
 | `trained_models.zip` | 69 MB | team repo Releases, `v1.0-models` | the legacy ResNet-18 (`model_best.pt`), the MSRD teacher–student and the earlier healing experiment's checkpoints (their code is in git history) |
 | `lama_weights.zip` | 206 MB | team Google Drive | the healer's LaMa model: `2_lama_healing/weights/big-lama.pt` |
-| `main_model_data_work.zip` | 2.8 GB | team Google Drive (ask a team member) | all crops, the D1 split, hashes, embeddings: enough to evaluate, embed and run KL |
+| `main_model_data_work.zip` | 2.8 GB | team Google Drive (ask a team member) | all crops, the D1 split, hashes and embeddings: enough to evaluate and embed |
 | `D1_raw.zip` | 756 MB | team Google Drive | the original D1 photos + labels: for the Cropper, the healer's `--d1` mode and rebuilding d1_grouped |
 | `d1_grouped` folder | ~850 MB | team Google Drive | d1_grouped as a ready YOLO dataset; put its `dataset/` in `1_main_model_resnet18/data/d1_grouped/`. The ResNet doesn't need it: the split itself (`d1_grouped/groups.csv`) is in git |
-
 
 ```bash
 # put the downloaded zips in the repo folder, then:
@@ -203,9 +201,6 @@ python evaluate.py              # ends with "OK: results match the original trai
 python train_mlp.py             # ~40 s: builds the MLP head (data/work/mlp_head.pt), not in the zips yet
 python evaluate_mlp.py          # ends with "OK: results match the original MLP training run."
 ```
-
-The other raw datasets (D2–D10, ~17 GB) are only needed to re-run `prepare.py` from scratch. Download them with
-`1_main_model_resnet18/download.py` and your own free Kaggle/Roboflow keys (see [API keys](#api-keys)).
 
 ## Usage
 
@@ -260,8 +255,8 @@ flowchart LR
   [the clean cropper](3_clean_cropper/README.md) (unboxed parts of photos, screened for background and hidden damage).
   All 4,858 were reviewed by hand. Every crop stays in its photo's d1_grouped split; 4,098 are in d1_gc7 and the 760
   trimmed from val and test are kept aside as a second check.
-- **D2–D10** are the other public datasets in the dataset-shift (KL divergence) analysis. Off-target sets (Open Images,
-  Places365, textures, plain surfaces) test the unfamiliar-input gate on things that are not aircraft skin.
+- **Off-target sets** (Open Images, Places365, textures, plain surfaces) test the unfamiliar-input gate on things that
+  are not aircraft skin.
 
 ## The helmet
 
@@ -278,7 +273,7 @@ Each folder has its own README with the run order. Run scripts from inside their
 
 | folder | status | what it is |
 |---|---|---|
-| [`1_main_model_resnet18/`](1_main_model_resnet18/) | **main model** | enhanced_res gc7 ([`enhanced_res/`](1_main_model_resnet18/enhanced_res/)) and its decision layer ([`arch_a/`](1_main_model_resnet18/enhanced_res/arch_a/)); the 6-class v2; the legacy ResNet-18 + MLP head; the dataset-shift analysis across 10 public datasets; the D1 grouping experiments |
+| [`1_main_model_resnet18/`](1_main_model_resnet18/) | **main model** | enhanced_res gc7 ([`enhanced_res/`](1_main_model_resnet18/enhanced_res/)) and its decision layer ([`arch_a/`](1_main_model_resnet18/enhanced_res/arch_a/)); the 6-class v2; the legacy ResNet-18 + MLP head; the D1 grouping experiments |
 | [`2_lama_healing/`](2_lama_healing/) | **in use** | the healer: removes defects with LaMa inpainting and puts a real screw head back where one is missing. GUI + batch command line. [`no_defect/`](2_lama_healing/no_defect/) makes 1,858 of d1_gc7's no-defect crops |
 | [`3_clean_cropper/`](3_clean_cropper/) | **in use** | cuts squares from unboxed parts of D1 photos, scores them for background and unboxed damage (CLIP), learns "clean" from a hand-labelled audit: 3,000 of d1_gc7's no-defect crops |
 | [`4_early_classifiers_archive/`](4_early_classifiers_archive/) | archived | our first models: a plain CNN and a SupCon ResNet-18 on smaller Roboflow datasets |
@@ -384,12 +379,6 @@ See [full SSCD report](1_main_model_resnet18/experiments/d1_sscd_grouped/reports
 The older accuracy results below are historical and may be inflated by undetected augmentation overlap. They are not results on the new grouped split. Bulk data, weights, caches and environments remain git-ignored; code, documentation, manifests and compact reports are reviewable in git.
 
 </details>
-
-## API keys
-
-No keys are stored in this repository. Scripts that download data read them from environment variables
-(`ROBOFLOW_API_KEY`, `KAGGLE_USERNAME`, `KAGGLE_KEY`) or from `~/.kaggle/kaggle.json`, which is outside the repo. `.env`
-and `kaggle.json` files are git-ignored. Never paste a key into a script, notebook or README.
 
 ## Licence and data
 
