@@ -399,7 +399,7 @@ other sources; some result figures, the dashboards and the Inspect screenshot ab
 ## Team
 
 Senior Design Project (SDP 26-27), [American University of Sharjah](https://www.aus.edu), with
-**Gulf Aviation Engineering Services (GAES)** as industry partner.
+**Gulf Aircraft & Engineering Services (GAES)** as industry partner.
 
 <a href="https://github.com/MASAR-AUS/SAQR/graphs/contributors"><img src="https://contrib.rocks/image?repo=MASAR-AUS/SAQR" alt="Contributors to SAQR"></a>
 

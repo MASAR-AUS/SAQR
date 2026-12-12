@@ -2,7 +2,7 @@
 
 ## The project
 
-**Edge-AI Wearable for Detailed Visual Inspection of Aircraft Structures.** This is a Senior Design Project (ELE 490) at the American University of Sharjah, run with Gulf Aviation Engineering Services (GAES). The team has four members and no leader, so write "we", not "I", and don't single anyone out in project documents.
+**Edge-AI Wearable for Detailed Visual Inspection of Aircraft Structures.** This is a Senior Design Project (ELE 490) at the American University of Sharjah, run with Gulf Aircraft & Engineering Services (GAES). The team has four members and no leader, so write "we", not "I", and don't single anyone out in project documents.
 
 - **Concept.** A standalone helmet (or another wearable) runs an onboard model. It tells the engineer whether the patch of aircraft surface they are looking at is fine or needs maintenance. Each finding comes with a confidence (e.g. "CRACK DETECTED / Confidence: 96%"). The helmet has no wireless link to anything; alerts are voice, vibration or LED. The target hardware is a Jetson Orin NX class computer.
 - **Requirement.** The model must be very accurate with a very low error rate, because it is meant for real maintenance work.
